@@ -1,0 +1,29 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "hurst"
+description = "Rough volatility on the correlation manifold: fractional processes, Hurst estimation, and SPD(N) geometry"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT OR Apache-2.0" }
+authors = [{ name = "Alejandro Soto Franco", email = "sotofranco.eng@gmail.com" }]
+keywords = ["rough-volatility", "hurst-exponent", "fractional-brownian-motion", "quantitative-finance", "riemannian"]
+classifiers = [
+  "Programming Language :: Rust",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Office/Business :: Financial :: Investment",
+  "License :: OSI Approved :: MIT License",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+]
+dynamic = ["version"]
+
+[project.urls]
+Repository = "https://github.com/alejandro-soto-franco/hurst"
+
+[tool.maturin]
+module-name = "hurst"
+features = ["pyo3/extension-module"]

@@ -1,0 +1,20 @@
+[workspace]
+members = ["hurst-py"]
+
+[package]
+name = "hurst"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Rough volatility on the correlation manifold: fractional processes, Hurst estimation, and stochastic analysis on SPD(N)"
+repository = "https://github.com/alejandro-soto-franco/hurst"
+keywords = ["rough-volatility", "hurst-exponent", "fractional-brownian-motion", "quantitative-finance", "riemannian"]
+categories = ["science", "mathematics", "finance"]
+
+[dependencies]
+nalgebra = "0.35"
+rand = "0.8"
+rand_distr = "0.4"
+
+[dev-dependencies]
+approx = "0.5"

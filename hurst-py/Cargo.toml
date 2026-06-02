@@ -1,0 +1,20 @@
+[package]
+name = "hurst-py"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Python bindings for hurst: rough volatility on the correlation manifold (fractional processes, Hurst estimation, SPD(N) geometry)"
+repository = "https://github.com/alejandro-soto-franco/hurst"
+publish = false
+
+# The produced extension module is `hurst` (so `import hurst` works); the wheel
+# itself is named `hurst` on PyPI. Pure Rust, so the wheel needs no system deps.
+[lib]
+name = "hurst"
+crate-type = ["cdylib"]
+
+[dependencies]
+# Renamed to `hurst_core` in scope so it does not clash with this crate's own
+# `hurst` lib target (the produced extension module).
+hurst_core = { package = "hurst", path = ".." }
+pyo3 = { version = "0.28", features = ["extension-module", "abi3-py39"] }
