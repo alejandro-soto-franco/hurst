@@ -135,7 +135,13 @@ mod tests {
 
     #[test]
     fn invalid_hurst_is_rejected() {
-        assert_eq!(fbm_path(10, 1.0, 0.0, 0), Err(HurstError::InvalidHurst(0.0)));
-        assert_eq!(fbm_path(10, 1.0, 1.0, 0), Err(HurstError::InvalidHurst(1.0)));
+        assert_eq!(
+            fbm_path(10, 1.0, 0.0, 0),
+            Err(HurstError::InvalidHurst(0.0))
+        );
+        assert_eq!(
+            fbm_path(10, 1.0, 1.0, 0),
+            Err(HurstError::InvalidHurst(1.0))
+        );
     }
 }
