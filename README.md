@@ -18,7 +18,7 @@ interval.
 
 Named for Harold Edwin Hurst, whose exponent measures the roughness.
 
-## What works today
+## Status
 
 The crate ships the validated primitives the model is built on. Every claim is
 pinned to a closed-form limit as a test, the same discipline used across this
@@ -47,23 +47,23 @@ cargo run --release --example estimate_hurst
   Riemannian exp/log maps the rough-covariance model stands on.
 
 A measured `H` is sensitive to sampling frequency and microstructure noise
-(Cont-Das 2022), so roughness is read across a spread of lags, never a single
+(Cont-Das 2022). Roughness is read across a spread of lags, never at a single
 scale.
 
 ## Roadmap
 
 The crate is the foundation for a multi-asset rough-volatility programme:
 
-1. **Fractional foundations** (done): exact fBm/fOU, the moment-scaling Hurst
+1. Fractional foundations (done): exact fBm/fOU, the moment-scaling Hurst
    estimator, and the `SPD(N)` geometry, each pinned to an analytic-limit test.
-2. **Greeks under roughness** (next): Bismut-Elworthy-Li and Alòs-decomposition
+2. Greeks under roughness (next): Bismut-Elworthy-Li and Alòs-decomposition
    sensitivities for rough-volatility models, with a finite-difference oracle.
    This is the estimator that stays stable where the classical density-kernel
    approach degrades as `H` goes to 0.
-3. **Covariance estimation**: Fourier-Malliavin instantaneous co-volatility,
+3. Covariance estimation: Fourier-Malliavin instantaneous co-volatility,
    reconstructing `Σ(t) ∈ SPD(N)` from asynchronous high-frequency data, swept
    across sampling frequencies to separate roughness from microstructure.
-4. **Rough `SPD(N)` model**: a tangent-space fractional Ornstein-Uhlenbeck pushed
+4. Rough `SPD(N)` model: a tangent-space fractional Ornstein-Uhlenbeck pushed
    through the affine-invariant exp map, a covariant rough-covariance process,
    the matrix generalisation of log-fOU.
 
