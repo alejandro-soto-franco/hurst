@@ -18,6 +18,19 @@ interval.
 
 Named for Harold Edwin Hurst, whose exponent measures the roughness.
 
+## Relationship to Kunita
+
+The numerical rough-process and covariance primitives from Hurst are being
+consolidated into [Kunita](https://github.com/alejandro-soto-franco/kunita),
+under its `rough` and `inference` namespaces. The
+[current alpha](https://github.com/alejandro-soto-franco/kunita/releases/tag/v0.1.0-alpha.2)
+exposes a fixed-base fractional covariance process and Hurst estimation; it
+does not yet replace every possible rough multi-asset model. This repository
+retains its original mathematical and implementation history.
+
+See the [Tarskian release inventory](https://github.com/alejandro-soto-franco/tarskian/blob/main/docs/RELEASE-TRAIN.md)
+for coordinated package provenance.
+
 ## Status
 
 The crate ships the validated primitives the model is built on. Every claim is
