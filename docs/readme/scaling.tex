@@ -1,0 +1,39 @@
+% pdflatex scaling.tex
+% pdftocairo -png -singlefile -r 300 scaling.pdf scaling
+\documentclass[12pt,tikz]{standalone}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{Blue}{HTML}{2F5D9E}
+\definecolor{Orange}{HTML}{BE5320}
+\definecolor{Teal}{HTML}{127970}
+\definecolor{Grid}{HTML}{DEE5EB}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,
+  every node/.style={text=black,inner sep=1pt},
+  vec/.style={-{Stealth[length=6pt,width=5pt]},line width=1.6pt},
+  dot/.style={circle,draw=white,fill=black,line width=.8pt,inner sep=2.4pt}]
+\fill[white] (0,0) rectangle (320,233);
+\node[font=\large\bfseries] at (160,216) {Short increments grow as $H$ falls};
+% log2 of the RMS increment equals H times log2 of the lag.
+% Tick labels are the underlying step counts and RMS values.
+\begin{scope}[shift={(45,45)},x=24pt,y=11.5pt]
+  \foreach \e/\y in {0/1,2/{1/4},4/{1/16},6/{1/64},8/{1/256},10/{1/1024}}{
+    \draw[Grid] (0,{11-\e})--(9,{11-\e});
+    \draw (0,{11-\e})--++(-3pt,0) node[left=2pt] {$\y$};
+  }
+  \foreach \x/\lag in {0/1,2/4,4/16,6/64,8/256,9/512}{
+    \draw (\x,0)--++(0,-3pt) node[below=3pt] {$\lag$};
+  }
+  \draw (0,11)--(0,0)--(9,0);
+  \foreach \h in {.2,.3,.4,.6,.7,.8}{
+    \draw[black!32,line width=.8pt] (0,{11-12*\h})--(9,{11-3*\h});
+  }
+  \draw[Blue,line width=1.7pt] (0,9.8)--(9,10.7);
+  \draw[Teal,line width=1.7pt,dashed] (0,5)--(9,9.5);
+  \draw[Orange,line width=1.7pt,dash pattern=on 1pt off 3pt] (0,.2)--(9,8.3);
+  \foreach \h in {.1,.5,.9}
+    \node[right=2pt] at (9,{11-3*\h}) {$H=0\h$};
+\end{scope}
+\node at (160,12) {Lag in steps (log scale)};
+\node at (160,186) {RMS increment $=(k/4096)^H$ (log scale)};
+\end{tikzpicture}
+\end{document}

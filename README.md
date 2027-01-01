@@ -1,22 +1,14 @@
 # hurst
 
-Rough volatility on the correlation manifold, in Rust.
+![Rust · Rough volatility](https://img.shields.io/badge/Rust-Rough%20volatility-26675f?style=flat-square)
 
-Asset volatility is *rough*: its log-variance moves like a fractional process
-with Hurst exponent `H < 1/2`. For one asset that is the fractional
-Ornstein-Uhlenbeck (fOU) model. `hurst` is the groundwork for lifting that
-scalar picture to a basket, where the object of interest is the instantaneous
-covariance matrix `Σ(t)`, a point on the manifold of symmetric
-positive-definite matrices `SPD(N)`.
+How can a covariance matrix fluctuate without losing positive definiteness? Hurst models the fluctuations in a tangent space of symmetric matrices. The affine-invariant exponential map sends them back to the positive-definite cone. The status table lists the processes and estimators implemented here.
 
-The design choice that makes a rough multi-asset model well posed: drive a
-fractional process in the **tangent space** of `SPD(N)` (the symmetric matrices,
-unconstrained) and push it back with the affine-invariant **exponential map**.
-The result is positive-definite by construction: the matrix generalisation of
-the scalar log-transform that keeps fOU well behaved across the whole Hurst
-interval.
+[Status](#status) · [Design](#design) · [Roadmap](#roadmap)
 
-Named for Harold Edwin Hurst, whose exponent measures the roughness.
+<img src="docs/readme/scaling.png" width="610" alt="On logarithmic axes the root mean square increment grows with slope H. The nine lines span Hurst exponents from 0.1 to 0.9.">
+
+Exact scaling for fractional Brownian motion over the unit interval. The [estimator example](examples/estimate_hurst.rs) uses 4,096 steps and tests these nine exponents. No sampled paths enter the curves. [Figure source](docs/readme/scaling.tex)
 
 ## Relationship to Kunita
 
@@ -33,9 +25,7 @@ for coordinated package provenance.
 
 ## Status
 
-The crate ships the validated primitives the model is built on. Every claim is
-pinned to a closed-form limit as a test, the same discipline used across this
-toolchain.
+Each row pairs a numerical method with its check.
 
 | Capability | Check | Module |
 | --- | --- | --- |
